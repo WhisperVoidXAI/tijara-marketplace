@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   AlertTriangle, BadgePercent, Boxes, Heart, LayoutDashboard, LogOut, Menu, MessageSquareText, Package, Receipt, RotateCcw,
   ScrollText, Settings, ShieldAlert, ShieldCheck, ShoppingBag, Store as StoreIcon, Tags, Users, Wallet, X,
 } from "lucide-react";
+import { usePagePath } from "@/lib/path";
 import { useAuth, useLocale } from "@/lib/providers";
 import type { DictKey } from "@/lib/i18n-dict";
 import type { Role, Store } from "@/lib/types";
@@ -64,7 +65,7 @@ export const ROLE_PAGES: Record<Role, string[]> = {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, ready, logout } = useAuth();
   const { t } = useLocale();
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const { data: dash } = useApi<{ store: Store }>(user?.role === "vendor" ? "/api/vendor/dashboard?days=7" : null);

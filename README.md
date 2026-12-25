@@ -15,6 +15,8 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
+### [▶ Open the live demo · جرّب النسخة الحية](https://whispervoidxai.github.io/tijara-marketplace/)
+
 [English](#overview) · [العربية](#نظرة-عامة)
 
 <img src="docs/screenshots/home.jpg" alt="Tijara storefront with AI search and today's deals" width="900" />
@@ -24,6 +26,8 @@
 ---
 
 ## Overview
+
+**[Try it live](https://whispervoidxai.github.io/tijara-marketplace/)**: the whole system, server included, runs in your browser ([how it works](demo/README.md)). The first visit downloads about 17 MB. Pick a demo account on the sign-in page. The data is made up, and your changes stay on your device.
 
 Tijara connects three groups of people on one platform:
 
@@ -223,6 +227,8 @@ CI runs these on Python 3.11 and 3.12, then builds the Docker images and smoke-t
 ---
 
 ## نظرة عامة
+
+**[جرّبه مباشرة](https://whispervoidxai.github.io/tijara-marketplace/)**: النظام كاملًا، ومعه الخادم، يعمل داخل متصفحك ([كيف يعمل](demo/README.md)). أول زيارة تُنزّل نحو 17 ميغابايت. اختر حسابًا تجريبيًا من صفحة الدخول. البيانات خيالية، وتغييراتك تبقى على جهازك.
 
 **تجارة** سوق إلكتروني متعدد البائعين للأردن، ويجمع ثلاث فئات على منصة واحدة:
 

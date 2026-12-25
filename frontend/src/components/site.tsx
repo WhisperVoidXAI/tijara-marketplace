@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import {
   BadgePercent, ChevronDown, CreditCard, Headphones, Heart, LayoutDashboard, LayoutGrid, LogOut, RotateCcw, Search,
   ShieldCheck, ShoppingBag, Store as StoreIcon, Truck, User as UserIcon,
 } from "lucide-react";
+import { usePagePath } from "@/lib/path";
 import { api, qs } from "@/lib/api";
 import { useAuth, useCart, useLocale } from "@/lib/providers";
 import type { Category, Chip } from "@/lib/types";
@@ -33,7 +34,7 @@ function SearchBox({ className }: { className?: string }) {
   const { t, locale } = useLocale();
   const router = useRouter();
   const params = useSearchParams();
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<Suggest | null>(null);
@@ -184,7 +185,7 @@ export function SiteHeader() {
   const { t, locale } = useLocale();
   const { user } = useAuth();
   const { data: cats } = useApi<Category[]>("/api/categories");
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const tops = useMemo(() => cats ?? [], [cats]);
   return (
     <header className="sticky top-0 z-40">

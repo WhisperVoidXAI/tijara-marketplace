@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { api, tokenStore, WS_URL } from "./api";
+import { api, tokenStore } from "./api";
+import { goTo, openSocket } from "./demo";
 import { dictionaries, type DictKey, type Locale } from "./i18n-dict";
 import type { Notification, User } from "./types";
 import { addLine } from "./utils";
@@ -102,7 +103,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const logout = useCallback(() => {
     tokenStore.clear();
     setUser(null);
-    window.location.href = "/";
+    goTo("/");
   }, []);
 
   const localeValue = useMemo<LocaleCtx>(() => ({
@@ -209,7 +210,7 @@ function LiveProvider({ user, children }: { user: User | null; children: React.R
     const open = () => {
       const token = tokenStore.get();
       if (!token || closed) return;
-      socket = new WebSocket(`${WS_URL}/api/ws?token=${encodeURIComponent(token)}`);
+      socket = openSocket(`/api/ws?token=${encodeURIComponent(token)}`);
       socket.onopen = () => {
         retry = 0;
         setConnected(true);

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Noto_Kufi_Arabic, Plus_Jakarta_Sans, Sora } from "next/font/google";
 import { Providers } from "@/lib/providers";
+import { DemoGate } from "@/components/demo";
 import { Toasts } from "@/components/toasts";
 import "./globals.css";
 
@@ -12,7 +13,7 @@ const displayAr = Noto_Kufi_Arabic({ subsets: ["arabic"], weight: ["600", "700",
 export const metadata: Metadata = {
   title: { default: "Tijara — Jordan's smart multi-vendor marketplace", template: "%s · Tijara" },
   description: "Shop many independent stores in one checkout. AI search in Arabic and English, review summaries, recommendations, fraud screening and demand forecasting for sellers.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg` },
 };
 
 export const viewport: Viewport = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           {children}
           <Toasts />
+          <DemoGate />
         </Providers>
       </body>
     </html>
